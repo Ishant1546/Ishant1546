@@ -16,6 +16,6 @@
 ![](https://github-contributor-stats.vercel.app/api?username=Ishant1546&limit=5&theme=rose&combine_all_yearly_contributions=true)
 
 ---
-[![](https://visitcount.itsvg.in/api?id=Ishant1546&label=Profile%20Views&color=12&icon=0&pretty=true)](https://visitcount.itsvg.in)
+![](https://visitcount.itsvg.in/api?id=Ishant1546&label=Profile%20Views&color=12&icon=0&pretty=true)](https://visitcount.itsvg.in)
 
 <!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
