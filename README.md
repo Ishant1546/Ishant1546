@@ -101,10 +101,10 @@
 ## 📊 GitHub Stats & Activity
 
 <div align="center">
-  <img src="https://github-readme-stats.shion.dev/api?username=Ishant1546&theme=rose&hide_border=false&include_all_commits=true&count_private=true" height="165" alt="GitHub Stats" />
-  <img src="https://streak-stats.demolab.com/?user=Ishant1546&theme=rose&hide_border=false" height="165" alt="Streak Stats" />
+  <img src="https://github-readme-stats.shion.dev/api?username=Ishant1546&theme=rose&hide_border=false&include_all_commits=true&count_private=true&layout=compact" height="165" alt="GitHub Stats" />
+  <img src="https://streak-stats.demolab.com/?user=Ishant1546&theme=rose&hide_border=false&layout=compact" height="165" alt="Streak Stats" />
   <br/>
-  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=Ishant1546&theme=rose&hide_border=false&include_all_commits=true&count_private=true" height="165" alt="Top Languages" />
+  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=Ishant1546&theme=rose&hide_border=false&include_all_commits=true&count_private=true&layout=compact" height="165" alt="Top Languages" />
 </div>
 
 <br/>
