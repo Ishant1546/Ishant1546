@@ -9,13 +9,4 @@
 ![](https://streak-stats.demolab.com/?user=Ishant1546&theme=rose&hide_border=false)<br/>
 ![](https://github-readme-stats.shion.dev/api/top-langs/?username=Ishant1546&theme=rose&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
 
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=Ishant1546&theme=rose&no-frame=false&no-bg=false&margin-w=4)
-
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=Ishant1546&limit=5&theme=rose&combine_all_yearly_contributions=true)
-
----
-![](https://visitcount.itsvg.in/api?id=Ishant1546&label=Profile%20Views&color=12&icon=0&pretty=true)](https://visitcount.itsvg.in)
-
 <!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
