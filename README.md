@@ -1,17 +1,4 @@
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:181818,45:5126a8,100:9b5cff&height=210&section=header&text=ISHANT%20SHARMA&fontSize=48&fontColor=ffffff&fontAlignY=38&desc=Developer%20%7C%20Creator%20%7C%20Tech%20Enthusiast&descAlignY=60&descSize=17&animation=twinkling" width="100%" alt="Ishant Sharma - Developer Header"/>  <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=600&size=19&duration=3000&pause=1000&color=A78BFA&center=true&vCenter=true&width=750&lines=Building+Ideas+Into+Working+Products;Full-Stack+Web+Development;Python+%26+Automation+Experiments;AI-Powered+Tools+%26+Workflows;Minecraft+%26+Gaming+Development;Always+Learning.+Always+Building." alt="Animated Introduction"/>  <br/>  <img src="https://komarev.com/ghpvc/?username=Ishant1546&style=for-the-badge&color=7c4dff&label=PROFILE+VIEWS" alt="Profile Views"/>
-  <img src="https://img.shields.io/github/followers/Ishant1546?style=for-the-badge&color=7c4dff&label=FOLLOWERS" alt="GitHub Followers"/>
-  <img src="https://img.shields.io/github/stars/Ishant1546?style=for-the-badge&color=7c4dff&label=TOTAL+STARS" alt="GitHub Stars"/>
-</div><br/>"whoami" — About Me
-
-name: Ishant Sharma
-username: Ishant1546
-role: Developer & Creator
-interests:
-  - Full-Stack Development
-  - Python & Automation
-  - AI & Creative Technology
-<div align="center">
+l<div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:38bdf8,50:818cf8,100:f472b6&height=160&section=header&text=Hey!%20I'm%20Ishant&fontSize=42&fontColor=ffffff&animation=twinkling" width="100%" alt="Header Banner" />
 </div>
 
