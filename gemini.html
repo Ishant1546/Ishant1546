@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishant (@Ishant1546) — Developer & Creator</title>
+  <meta name="description" content="Portfolio of Ishant (@Ishant1546) — Developer & creator building web utilities, bots & game mods by day, watching anime by night." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            night: '#09090f',
+            surface: '#11121c',
+            roseAccent: '#f43f5e',
+            indigoAccent: '#6366f1',
+            cyanAccent: '#38bdf8',
+          },
+          animation: {
+            'blob': 'blob 10s infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -40px) scale(1.08)' },
+              '66%': { transform: 'translate(-25px, 25px) scale(0.95)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Glassmorphism & Subtle Scrollbar */
+    body {
+      background-color: #09090f;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(17, 18, 28, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(244, 63, 94, 0.45);
+      box-shadow: 0 12px 32px -8px rgba(244, 63, 94, 0.16), 0 8px 24px -10px rgba(56, 189, 248, 0.15);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fb7185 0%, #818cf8 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typing-cursor::after {
+      content: '|';
+      color: #38bdf8;
+      animation: blink 0.9s step-end infinite;
+      margin-left: 2px;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2030;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f43f5e;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-500/30 selection:text-rose-200">
+
+  <!-- Interactive Ambient Particle Canvas -->
+  <canvas id="bg-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+  <!-- Ambient Gradient Blobs -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-32 -left-24 w-96 h-96 bg-rose-500/15 rounded-full blur-3xl animate-blob"></div>
+    <div class="absolute top-1/3 -right-24 w-96 h-96 bg-indigo-500/15 rounded-full blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+    <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+  </div>
+
+  <!-- Toast Notification (Replaces alert() for Discord handle copy) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="glass-card px-4 py-3 rounded-2xl border border-rose-500/40 shadow-xl flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+      <span id="toast-msg" class="text-sm font-medium text-slate-100">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#09090f]/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 via-indigo-500 to-cyan-400 p-0.5 shadow-lg shadow-rose-500/20 group-hover:scale-105 transition-transform">
+          <div class="w-full h-full bg-[#09090f] rounded-[10px] flex items-center justify-center font-mono font-bold text-sm text-white">
+            IS
+          </div>
+        </div>
+        <span class="font-mono font-bold text-base sm:text-lg tracking-tight text-white">
+          Ishant<span class="text-rose-400">1546</span>
+        </span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-rose-400 transition-colors">About</a>
+        <a href="#stack" class="hover:text-cyan-400 transition-colors">Tech Stack</a>
+        <a href="#projects" class="hover:text-indigo-400 transition-colors">Projects</a>
+        <a href="#repos" class="hover:text-rose-400 transition-colors">Live Repos</a>
+        <a href="#stats" class="hover:text-cyan-400 transition-colors">Stats</a>
+      </nav>
+
+      <!-- Header CTA & Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/Ishant1546" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-rose-500/20 text-white border border-white/10 hover:border-rose-500/40 transition-all">
+          <i class="fa-brands fa-github text-base"></i>
+          <span class="hidden sm:inline">GitHub</span>
+        </a>
+        <button id="mobile-menu-btn" aria-label="Toggle Menu"
+                class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-rose-400">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0d0e17]/95 backdrop-blur-xl px-4 py-4 space-y-2">
+      <a href="#about" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">About & Vibe</a>
+      <a href="#stack" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">Tech Stack</a>
+      <a href="#projects" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">Featured Projects</a>
+      <a href="#repos" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">Live GitHub Repos</a>
+      <a href="#stats" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">Stats & Socials</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 pb-24">
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="pt-14 sm:pt-20 lg:pt-24 flex flex-col lg:flex-row items-center justify-between gap-12">
+      <div class="flex-1 text-center lg:text-left space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-card border-rose-500/30 text-xs font-mono text-rose-300">
+          <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+          <span>Available for cool builds & open-source</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+          Hey! I'm <span class="gradient-text">Ishant</span>
+          <span class="block text-xl sm:text-2xl font-mono font-medium text-slate-400 mt-2">
+            @Ishant1546
+          </span>
+        </h1>
+
+        <!-- Animated Typing Subtitle -->
+        <div class="min-h-[3.5rem] sm:min-h-[2.75rem] flex items-center justify-center lg:justify-start">
+          <p class="font-mono text-sm sm:text-base lg:text-lg text-cyan-300 typing-cursor" id="typing-text"></p>
+        </div>
+
+        <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          ⚡ Developer &amp; creator | 🛠️ Building web utilities, bots &amp; game mods by day, 🍜 watching anime by night. Crafting fast scripts, self-hosted APIs, and interactive web tools.
+        </p>
+
+        <!-- Quick CTA Buttons -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#projects"
+             class="px-6 py-3.5 rounded-2xl font-semibold text-sm text-white bg-gradient-to-r from-rose-500 via-indigo-500 to-cyan-500 hover:opacity-95 shadow-lg shadow-rose-500/25 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+            <i class="fa-solid fa-rocket"></i>
+            <span>View Projects</span>
+          </a>
+
+          <a href="https://github.com/Ishant1546" target="_blank" rel="noopener noreferrer"
+             class="px-6 py-3.5 rounded-2xl font-semibold text-sm text-slate-100 glass-card hover:bg-white/10 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+            <i class="fa-brands fa-github text-base"></i>
+            <span>GitHub Profile</span>
+          </a>
+
+          <a href="https://youtube.com/@IshantPlayzzOfficial" target="_blank" rel="noopener noreferrer"
+             class="px-5 py-3.5 rounded-2xl font-semibold text-sm text-rose-300 glass-card hover:border-rose-500/50 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+            <i class="fa-brands fa-youtube text-base text-rose-500"></i>
+            <span>YouTube</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Terminal / Profile Card -->
+      <div class="w-full max-w-md lg:w-[420px] animate-float">
+        <div class="glass-card rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+          <!-- Terminal Window Header -->
+          <div class="px-4 py-3 bg-white/5 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            </div>
+            <span class="font-mono text-xs text-slate-400">ishant@github:~</span>
+            <i class="fa-solid fa-terminal text-xs text-slate-500"></i>
+          </div>
+
+          <!-- Profile Avatar + JSON Bio -->
+          <div class="p-6 space-y-5">
+            <div class="flex items-center gap-4">
+              <img
+                src="https://github.com/Ishant1546.png"
+                onerror="this.onerror=null;this.src='https://placehold.co/96x96/11121c/f43f5e?text=IS';"
+                alt="Ishant1546 Avatar"
+                class="w-16 h-16 rounded-2xl border-2 border-rose-500/50 shadow-lg object-cover"
+              />
+              <div>
+                <h2 class="font-bold text-lg text-white">Ishant Sharma</h2>
+                <p class="font-mono text-xs text-cyan-400">@Ishant1546</p>
+                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-lg bg-rose-500/15 text-rose-300 font-mono text-[11px]">
+                  Builder • Scripter • Creator
+                </span>
+              </div>
+            </div>
+
+            <div class="bg-[#080910]/90 rounded-2xl p-4 font-mono text-xs leading-relaxed border border-white/5 overflow-x-auto">
+              <div class="text-slate-500">// developer.config.json</div>
+              <div><span class="text-rose-400">"dayMode"</span>: <span class="text-emerald-300">"Web Utilities, Bots &amp; Mods"</span>,</div>
+              <div><span class="text-rose-400">"nightMode"</span>: <span class="text-amber-300">"Anime &amp; Late-Night Coding"</span>,</div>
+              <div><span class="text-rose-400">"coreStack"</span>: [</div>
+              <div class="pl-4 text-cyan-300">"Python", "TypeScript", "Lua", "React"</div>
+              <div>],</div>
+              <div><span class="text-rose-400">"status"</span>: <span class="text-indigo-300">"Shipping cool tools 🚀"</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT & VIBE SECTION -->
+    <section id="about" class="scroll-mt-24">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-rose-500/10 to-transparent rounded-bl-full pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-rose-400">
+              <i class="fa-solid fa-sparkles"></i>
+              <span>About &amp; Vibe</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">
+              Turning late-night ideas into <span class="gradient-text">working code &amp; mods</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              I'm a self-driven developer and content creator who loves experimenting across the stack—from lightweight web utilities and self-hosted APIs to browser automation bots, custom Lua game mods, and media pipelines.
+            </p>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              When I'm not debugging Playwright scripts or tweaking shaders and UI animations, you'll catch me editing videos or binge-watching anime for creative inspiration.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1.5">
+              <div class="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <h3 class="font-semibold text-sm text-white">Web Utilities</h3>
+              <p class="text-xs text-slate-400">Fast, clean interfaces &amp; self-hosted APIs.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1.5">
+              <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <h3 class="font-semibold text-sm text-white">Automation Bots</h3>
+              <p class="text-xs text-slate-400">Playwright, Puppeteer &amp; Python workflows.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1.5">
+              <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                <i class="fa-solid fa-gamepad"></i>
+              </div>
+              <h3 class="font-semibold text-sm text-white">Game Mods</h3>
+              <p class="text-xs text-slate-400">Custom Lua scripts, overlays &amp; tweaks.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                <i class="fa-solid fa-tv"></i>
+              </div>
+              <h3 class="font-semibold text-sm text-white">Anime &amp; Media</h3>
+              <p class="text-xs text-slate-400">FFmpeg tooling, Blender 3D &amp; video edits.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE FILTERABLE TECH STACK GRID -->
+    <section id="stack" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Arsenal</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Tech Stack &amp; Tools</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" id="stack-filters">
+          <button data-filter="all" class="stack-tab active px-4 py-2 rounded-xl text-xs font-semibold bg-rose-500 text-white shadow-md shadow-rose-500/25 transition-all">
+            All (23)
+          </button>
+          <button data-filter="languages" class="stack-tab px-4 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition-all">
+            Languages
+          </button>
+          <button data-filter="web" class="stack-tab px-4 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition-all">
+            Web &amp; Automation
+          </button>
+          <button data-filter="cloud" class="stack-tab px-4 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition-all">
+            Cloud &amp; Tools
+          </button>
+        </div>
+      </div>
+
+      <!-- Tech Grid -->
+      <div id="stack-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
+        <!-- Populated dynamically via JS for clean filtering & hover effects -->
+      </div>
+    </section>
+
+    <!-- 4A. FEATURED PROJECTS SHOWCASE -->
+    <section id="projects" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-indigo-400">Showcase</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Featured Builds</h2>
+        </div>
+        <a href="https://github.com/Ishant1546?tab=repositories" target="_blank" rel="noopener noreferrer"
+           class="text-xs sm:text-sm font-mono text-rose-400 hover:text-rose-300 flex items-center gap-1.5">
+          <span>Explore all on GitHub</span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Project Card 1 -->
+        <article class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5 group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-play"></i>
+              </div>
+              <a href="https://github.com/Ishant1546" target="_blank" rel="noopener noreferrer"
+                 aria-label="View Anime Streaming & Catalog API on GitHub"
+                 class="p-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-white transition-colors">
+                <i class="fa-brands fa-github text-lg"></i>
+              </a>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-rose-400 transition-colors">
+              Anime Streaming &amp; Catalog API
+            </h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Lightweight REST API &amp; metadata aggregator for indexing seasonal anime, episode streams, and watchlists with ultra-fast caching.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-300 font-mono text-xs">TypeScript</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 font-mono text-xs">FastAPI</span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 font-mono text-xs">Cloudflare</span>
+          </div>
+        </article>
+
+        <!-- Project Card 2 -->
+        <article class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5 group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+              <a href="https://github.com/Ishant1546" target="_blank" rel="noopener noreferrer"
+                 aria-label="View AI Chat Web Interfaces on GitHub"
+                 class="p-2.5 rounded-xl bg-white/5 hover:bg-indigo-500/20 text-slate-300 hover:text-white transition-colors">
+                <i class="fa-brands fa-github text-lg"></i>
+              </a>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-indigo-400 transition-colors">
+              AI Chat Web Interfaces
+            </h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Sleek, responsive dark-mode frontends for conversational AI models featuring markdown rendering, code highlighting, and local chat history.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 font-mono text-xs">React</span>
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 font-mono text-xs">Next.js</span>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-300 font-mono text-xs">Tailwind</span>
+          </div>
+        </article>
+
+        <!-- Project Card 3 -->
+        <article class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5 group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-puzzle-piece"></i>
+              </div>
+              <a href="https://github.com/Ishant1546" target="_blank" rel="noopener noreferrer"
+                 aria-label="View Game Mods & Lua Scripts on GitHub"
+                 class="p-2.5 rounded-xl bg-white/5 hover:bg-cyan-500/20 text-slate-300 hover:text-white transition-colors">
+                <i class="fa-brands fa-github text-lg"></i>
+              </a>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">
+              Game Mods &amp; Lua Scripts
+            </h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Custom gameplay tweaks, HUD utilities, and performance-friendly Lua &amp; C++ scripting modules built for sandbox and multiplayer titles.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-300 font-mono text-xs">Lua</span>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/10 text-purple-300 font-mono text-xs">C++</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 font-mono text-xs">Tampermonkey</span>
+          </div>
+        </article>
+
+        <!-- Project Card 4 -->
+        <article class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5 group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-gears"></i>
+              </div>
+              <a href="https://github.com/Ishant1546" target="_blank" rel="noopener noreferrer"
+                 aria-label="View Media & Automation Utilities on GitHub"
+                 class="p-2.5 rounded-xl bg-white/5 hover:bg-emerald-500/20 text-slate-300 hover:text-white transition-colors">
+                <i class="fa-brands fa-github text-lg"></i>
+              </a>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">
+              Media &amp; Automation Utilities
+            </h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Headless browser bots and CLI pipelines combining Playwright, Python, and FFmpeg to automate scraping, batch transcoding, and Discord alerts.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-lg bg-yellow-500/10 text-yellow-300 font-mono text-xs">Python</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 font-mono text-xs">Playwright</span>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-300 font-mono text-xs">FFmpeg</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4B. LIVE GITHUB REPOSITORIES FETCHER -->
+    <section id="repos" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-rose-400">Live GitHub Feed</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Recently Updated Repositories</h2>
+        </div>
+        <button id="refresh-repos-btn"
+                class="self-start sm:self-auto px-4 py-2 rounded-xl text-xs font-mono glass-card text-slate-300 hover:text-white flex items-center gap-2 transition-all">
+          <i class="fa-solid fa-rotate" id="refresh-icon"></i>
+          <span>Sync API</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Repo Grid -->
+      <div id="live-repos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Skeleton Loaders -->
+        <div class="glass-card rounded-2xl p-5 animate-pulse space-y-3">
+          <div class="h-4 bg-white/10 rounded w-2/3"></div>
+          <div class="h-3 bg-white/5 rounded w-full"></div>
+          <div class="h-3 bg-white/5 rounded w-4/5"></div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 animate-pulse space-y-3">
+          <div class="h-4 bg-white/10 rounded w-1/2"></div>
+          <div class="h-3 bg-white/5 rounded w-full"></div>
+          <div class="h-3 bg-white/5 rounded w-3/4"></div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 animate-pulse space-y-3">
+          <div class="h-4 bg-white/10 rounded w-3/5"></div>
+          <div class="h-3 bg-white/5 rounded w-full"></div>
+          <div class="h-3 bg-white/5 rounded w-4/5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GITHUB STATS & SOCIALS -->
+    <section id="stats" class="scroll-mt-24 space-y-8">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Telemetry</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">GitHub Stats &amp; Activity</h2>
+      </div>
+
+      <!-- Live Stat Widgets matching Ishant's Rose Theme -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+        <div class="glass-card rounded-3xl p-4 flex items-center justify-center">
+          <img
+            src="https://github-readme-stats.shion.dev/api?username=Ishant1546&theme=rose&hide_border=true&bg_color=00000000&include_all_commits=true&count_private=true"
+            onerror="this.onerror=null;this.src='https://placehold.co/420x180/11121c/f43f5e?text=GitHub+Stats+@Ishant1546';"
+            alt="Ishant1546 GitHub Stats"
+            class="w-full h-auto rounded-xl"
+          />
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 flex items-center justify-center">
+          <img
+            src="https://streak-stats.demolab.com/?user=Ishant1546&theme=rose&hide_border=true&background=00000000"
+            onerror="this.onerror=null;this.src='https://placehold.co/420x180/11121c/38bdf8?text=Commit+Streak+@Ishant1546';"
+            alt="Ishant1546 Streak Stats"
+            class="w-full h-auto rounded-xl"
+          />
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 flex items-center justify-center">
+          <img
+            src="https://github-readme-stats.shion.dev/api/top-langs/?username=Ishant1546&theme=rose&hide_border=true&bg_color=00000000&include_all_commits=true&count_private=true&layout=compact"
+            onerror="this.onerror=null;this.src='https://placehold.co/420x180/11121c/818cf8?text=Top+Languages+@Ishant1546';"
+            alt="Ishant1546 Top Languages"
+            class="w-full h-auto rounded-xl"
+          />
+        </div>
+      </div>
+
+      <!-- Connect / Socials Banner -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-rose-500/20">
+        <div class="text-center md:text-left space-y-1">
+          <h3 class="text-xl font-bold text-white">Let's build something cool together</h3>
+          <p class="text-sm text-slate-400">Ping me on Discord, watch my uploads on YouTube, or drop an email.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="https://github.com/Ishant1546" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2.5 rounded-xl glass-card hover:border-white/40 text-sm font-medium text-white flex items-center gap-2 transition-all hover:-translate-y-0.5">
+            <i class="fa-brands fa-github"></i>
+            <span>GitHub</span>
+          </a>
+
+          <button onclick="copyDiscord()"
+             class="px-4 py-2.5 rounded-xl glass-card hover:border-indigo-400/60 text-sm font-medium text-indigo-300 flex items-center gap-2 transition-all hover:-translate-y-0.5 cursor-pointer">
+            <i class="fa-brands fa-discord"></i>
+            <span>mr.ishantsharma</span>
+          </button>
+
+          <a href="https://instagram.com/ishant_sharma.official" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2.5 rounded-xl glass-card hover:border-rose-400/60 text-sm font-medium text-rose-300 flex items-center gap-2 transition-all hover:-translate-y-0.5">
+            <i class="fa-brands fa-instagram"></i>
+            <span>Instagram</span>
+          </a>
+
+          <a href="https://youtube.com/@IshantPlayzzOfficial" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2.5 rounded-xl glass-card hover:border-red-500/60 text-sm font-medium text-red-400 flex items-center gap-2 transition-all hover:-translate-y-0.5">
+            <i class="fa-brands fa-youtube"></i>
+            <span>YouTube</span>
+          </a>
+
+          <a href="mailto:ishanttalent@gmail.com"
+             class="px-4 py-2.5 rounded-xl glass-card hover:border-cyan-400/60 text-sm font-medium text-cyan-300 flex items-center gap-2 transition-all hover:-translate-y-0.5">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 bg-[#07070c]/90 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
+      <p>© <span id="year"></span> Ishant (@Ishant1546). Crafted for GitHub Pages.</p>
+      <p class="text-slate-500">⚡ Code by day • 🍜 Anime by night</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Set Footer Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Toast Helper (No alert() used)
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // Copy Discord Handle using execCommand fallback for iframe/browser compatibility
+    function copyDiscord() {
+      const handle = 'mr.ishantsharma';
+      const tempInput = document.createElement('input');
+      tempInput.value = handle;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied Discord handle: mr.ishantsharma');
+      } catch (err) {
+        showToast('Discord: mr.ishantsharma');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 1. Typing Subtitle Animation
+    const phrases = [
+      "Developer & Creator | Building web utilities, bots & game mods by day, watching anime by night",
+      "Exploring Python, TypeScript, Lua & Self-Hosted Infrastructure",
+      "Shipping Fast Scripts, AI Interfaces & Automation Tools 🚀"
+    ];
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById('typing-text');
+
+    function typeLoop() {
+      const current = phrases[phraseIdx];
+      if (!isDeleting) {
+        typingEl.textContent = current.substring(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 2600);
+          return;
+        }
+      } else {
+        typingEl.textContent = current.substring(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          isDeleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 22 : 42);
+    }
+    typeLoop();
+
+    // 2. Tech Stack Data & Filterable Grid
+    const techItems = [
+      // Languages
+      { name: 'Python', cat: 'languages', icon: 'fa-brands fa-python', color: 'text-yellow-400' },
+      { name: 'JavaScript', cat: 'languages', icon: 'fa-brands fa-js', color: 'text-amber-300' },
+      { name: 'TypeScript', cat: 'languages', icon: 'fa-solid fa-code', color: 'text-sky-400' },
+      { name: 'Lua', cat: 'languages', icon: 'fa-solid fa-moon', color: 'text-indigo-400' },
+      { name: 'PHP', cat: 'languages', icon: 'fa-brands fa-php', color: 'text-purple-400' },
+      { name: 'Java', cat: 'languages', icon: 'fa-brands fa-java', color: 'text-orange-400' },
+      { name: 'C++', cat: 'languages', icon: 'fa-solid fa-microchip', color: 'text-blue-400' },
+
+      // Web & Automation
+      { name: 'React', cat: 'web', icon: 'fa-brands fa-react', color: 'text-cyan-400' },
+      { name: 'Next.js', cat: 'web', icon: 'fa-solid fa-layer-group', color: 'text-white' },
+      { name: 'Node.js', cat: 'web', icon: 'fa-brands fa-node-js', color: 'text-emerald-400' },
+      { name: 'FastAPI', cat: 'web', icon: 'fa-solid fa-bolt', color: 'text-teal-400' },
+      { name: 'Flask', cat: 'web', icon: 'fa-solid fa-flask', color: 'text-slate-200' },
+      { name: 'Three.js', cat: 'web', icon: 'fa-solid fa-cube', color: 'text-indigo-300' },
+      { name: 'Playwright', cat: 'web', icon: 'fa-solid fa-masks-theater', color: 'text-emerald-400' },
+      { name: 'FFmpeg', cat: 'web', icon: 'fa-solid fa-film', color: 'text-green-400' },
+
+      // Cloud & Tools
+      { name: 'Firebase', cat: 'cloud', icon: 'fa-solid fa-fire', color: 'text-amber-400' },
+      { name: 'Supabase', cat: 'cloud', icon: 'fa-solid fa-database', color: 'text-emerald-400' },
+      { name: 'Cloudflare', cat: 'cloud', icon: 'fa-brands fa-cloudflare', color: 'text-orange-400' },
+      { name: 'Vercel', cat: 'cloud', icon: 'fa-solid fa-caret-up', color: 'text-white' },
+      { name: 'Render', cat: 'cloud', icon: 'fa-solid fa-server', color: 'text-teal-300' },
+      { name: 'Blender', cat: 'cloud', icon: 'fa-solid fa-shapes', color: 'text-orange-400' },
+      { name: 'Photoshop', cat: 'cloud', icon: 'fa-solid fa-wand-magic', color: 'text-sky-400' },
+      { name: 'Git', cat: 'cloud', icon: 'fa-brands fa-git-alt', color: 'text-rose-500' }
+    ];
+
+    const stackGrid = document.getElementById('stack-grid');
+    const filterBtns = document.querySelectorAll('.stack-tab');
+
+    function renderStack(filter = 'all') {
+      const filtered = filter === 'all' ? techItems : techItems.filter(i => i.cat === filter);
+      stackGrid.innerHTML = filtered.map(item => `
+        <div class="glass-card rounded-2xl p-4 flex items-center gap-3 hover:-translate-y-1 transition-all">
+          <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center ${item.color} text-base shrink-0">
+            <i class="${item.icon}"></i>
+          </div>
+          <span class="font-medium text-sm text-slate-200 truncate">${item.name}</span>
+        </div>
+      `).join('');
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('active', 'bg-rose-500', 'text-white', 'shadow-md', 'shadow-rose-500/25');
+          b.classList.add('glass-card', 'text-slate-300');
+        });
+        btn.classList.add('active', 'bg-rose-500', 'text-white', 'shadow-md', 'shadow-rose-500/25');
+        btn.classList.remove('glass-card', 'text-slate-300');
+        renderStack(btn.dataset.filter);
+      });
+    });
+
+    renderStack('all');
+
+    // 3. Live GitHub Repositories Fetcher (Ishant1546)
+    const reposGrid = document.getElementById('live-repos-grid');
+    const refreshBtn = document.getElementById('refresh-repos-btn');
+    const refreshIcon = document.getElementById('refresh-icon');
+
+    const langColors = {
+      Python: '#facc15',
+      JavaScript: '#fde047',
+      TypeScript: '#38bdf8',
+      Lua: '#818cf8',
+      HTML: '#fb7185',
+      CSS: '#60a5fa',
+      PHP: '#c084fc',
+      Java: '#fb923c',
+      'C++': '#3b82f6'
+    };
+
+    async function fetchGitHubRepos() {
+      refreshIcon.classList.add('fa-spin');
+      try {
+        const res = await fetch('https://api.github.com/users/Ishant1546/repos?sort=updated&per_page=6');
+        if (!res.ok) throw new Error('GitHub API rate limit or network error');
+        const repos = await res.json();
+
+        if (!Array.isArray(repos) || repos.length === 0) {
+          reposGrid.innerHTML = `
+            <div class="col-span-full glass-card rounded-2xl p-6 text-center text-sm text-slate-400">
+              No public repositories found yet. Check back soon on <a href="https://github.com/Ishant1546" target="_blank" class="text-rose-400 underline">@Ishant1546</a>!
+            </div>`;
+          return;
+        }
+
+        reposGrid.innerHTML = repos.map(repo => {
+          const dotColor = langColors[repo.language] || '#94a3b8';
+          const desc = repo.description
+            ? repo.description
+            : 'Open-source utility, script, or experiment crafted by @Ishant1546.';
+          const updatedDate = new Date(repo.updated_at).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+          });
+
+          return `
+            <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer"
+               class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:-translate-y-1 transition-all group">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <i class="fa-regular fa-folder-open text-rose-400 shrink-0"></i>
+                    <h3 class="font-mono font-semibold text-sm text-white group-hover:text-cyan-300 truncate transition-colors">
+                      ${repo.name}
+                    </h3>
+                  </div>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-white shrink-0"></i>
+                </div>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  ${desc}
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-2 border-t border-white/5">
+                <div class="flex items-center gap-3">
+                  ${repo.language ? `
+                    <span class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${dotColor};"></span>
+                      ${repo.language}
+                    </span>
+                  ` : '<span>Code</span>'}
+                  <span class="flex items-center gap-1">
+                    <i class="fa-regular fa-star text-amber-400"></i>
+                    ${repo.stargazers_count}
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <i class="fa-solid fa-code-fork text-indigo-400"></i>
+                    ${repo.forks_count}
+                  </span>
+                </div>
+                <span class="text-slate-500">${updatedDate}</span>
+              </div>
+            </a>
+          `;
+        }).join('');
+      } catch (error) {
+        reposGrid.innerHTML = `
+          <div class="col-span-full glass-card rounded-2xl p-6 text-center space-y-2">
+            <p class="text-sm text-slate-300">Unable to reach GitHub API right now.</p>
+            <a href="https://github.com/Ishant1546?tab=repositories" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 text-xs font-mono text-rose-400 hover:underline">
+              <span>View repositories directly on github.com/Ishant1546</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        `;
+      } finally {
+        setTimeout(() => refreshIcon.classList.remove('fa-spin'), 400);
+      }
+    }
+
+    refreshBtn.addEventListener('click', fetchGitHubRepos);
+    fetchGitHubRepos();
+
+    // 4. Subtle Ambient Particle Background
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(45, Math.floor(window.innerWidth / 30));
+      const palette = ['rgba(244, 63, 94, 0.45)', 'rgba(99, 102, 241, 0.45)', 'rgba(56, 189, 248, 0.45)'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2 + 0.6,
+          dx: (Math.random() - 0.5) * 0.35,
+          dy: (Math.random() - 0.5) * 0.35,
+          color: palette[i % palette.length]
+        });
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    window.onload = function () {
+      resizeCanvas();
+      initParticles();
+      animateParticles();
+    };
+  </script>
+</body>
+</html>
