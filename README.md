@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b0e16,35:1e2b4f,70:2859d6,100:7da2ff&height=175&section=header&text=Hey!%20I'm%20Ishant&fontSize=44&fontColor=f3f5fa&fontAlignY=38&desc=Builder%20%E2%80%A2%20Web%20%26%20Automation%20%E2%80%A2%20Creative%20Tech&descSize=16&descColor=c9d6f2&descAlignY=60&animation=fadeIn" width="100%" alt="Header Banner" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b0e16,35:1e2b4f,70:2859d6,100:7da2ff&height=175&section=header&text=Hey!%20I'm%20Ishant&fontSize=44&fontColor=f3f5fa&fontAlignY=38&desc=Developer%20%E2%80%A2%20Creator%20%E2%80%A2%20UP%2C%20India&descSize=16&descColor=c9d6f2&descAlignY=60&animation=fadeIn" width="100%" alt="Header Banner" />
 </div>
 
 <div align="center">
@@ -24,7 +24,18 @@
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0b0e16,50:303d5e,100:0b0e16&height=2" width="100%" alt="" />
 
-### `01` &nbsp;Tech Stack
+### `01` &nbsp;About &amp; Focus
+
+* **Name &amp; Base:** Ishant Sharma (Ishant), based in Uttar Pradesh, India
+* **Education:** Class 11 (PCM stream) under the UP Board — Physics, Chemistry, Mathematics, English, and Hindi
+* **Focus:** Independent software developer, digital content creator, and gamer building practical web apps, automation workflows, community tools, and lightweight setups that run smoothly on modest hardware
+* **Handles:** GitHub (`Ishant1546`) · YouTube (`@IshantPlayzzOfficial`) · Instagram (`@ishant_sharma.official`) · Discord (`@mr.ishantsharma`) · Telegram (`@ISHANT_OFFICIAL`)
+
+<br/>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0b0e16,50:303d5e,100:0b0e16&height=2" width="100%" alt="" />
+
+### `02` &nbsp;Tech Stack
 
 <details open>
 <summary><b>Languages &amp; Scripting</b></summary>
@@ -39,7 +50,9 @@
 ![C](https://img.shields.io/badge/C-131a2a?style=flat-square&logo=c&logoColor=60a5fa)
 ![C++](https://img.shields.io/badge/C++-131a2a?style=flat-square&logo=c%2B%2B&logoColor=60a5fa)
 ![C#](https://img.shields.io/badge/C%23-131a2a?style=flat-square&logo=csharp&logoColor=4ade80)
+![Rust](https://img.shields.io/badge/Rust-131a2a?style=flat-square&logo=rust&logoColor=fb923c)
 ![HTML5](https://img.shields.io/badge/HTML5-131a2a?style=flat-square&logo=html5&logoColor=fb923c)
+![CSS3](https://img.shields.io/badge/CSS3-131a2a?style=flat-square&logo=css3&logoColor=38bdf8)
 ![Markdown](https://img.shields.io/badge/Markdown-131a2a?style=flat-square&logo=markdown&logoColor=e2e8f0)
 ![Bash](https://img.shields.io/badge/Bash-131a2a?style=flat-square&logo=gnu-bash&logoColor=cbd5e1)
 ![PowerShell](https://img.shields.io/badge/PowerShell-131a2a?style=flat-square&logo=powershell&logoColor=60a5fa)
@@ -103,4 +116,6 @@
 
 </details>
 
-<br/>
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b0e16,40:1e2b4f,100:2859d6&height=90&section=footer" width="100%" alt="" />
+</div>
