@@ -156,12 +156,6 @@ if (!reduceMotion && "IntersectionObserver" in window) {
     });
 }
 
-/* SPATIAL 3D TILT + SPECULAR HIGHLIGHT (Desktop pointer only) */
-
-const supportsFinePointer = window.matchMedia(
-  "(hover: hover) and (pointer: fine)",
-).matches;
-
 /* DYNAMIC FOOTER YEAR */
 
 const yearElement = document.getElementById("year");
