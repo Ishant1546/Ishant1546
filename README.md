@@ -104,24 +104,3 @@
 </details>
 
 <br/>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0b0e16,50:303d5e,100:0b0e16&height=2" width="100%" alt="" />
-
-### `02` &nbsp;GitHub Stats &amp; Activity
-
-<div align="center">
-  <img src="https://github-readme-stats.shion.dev/api?username=Ishant1546&bg_color=0d111b&title_color=7da2ff&text_color=c9d1e0&icon_color=38bdf8&border_color=303d5e&border_radius=14&hide_border=false&include_all_commits=true&count_private=true&layout=compact" height="165" alt="GitHub Stats" />
-  <img src="https://streak-stats.demolab.com/?user=Ishant1546&background=0d111b&border=303d5e&stroke=222c44&ring=7da2ff&fire=38bdf8&currStreakLabel=7da2ff&sideLabels=c9d1e0&currStreakNum=f3f5fa&sideNums=f3f5fa&dates=8b96ab&border_radius=14&layout=compact" height="165" alt="Streak Stats" />
-  <br/>
-  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=Ishant1546&bg_color=0d111b&title_color=7da2ff&text_color=c9d1e0&border_color=303d5e&border_radius=14&hide_border=false&include_all_commits=true&count_private=true&layout=compact" height="165" alt="Top Languages" />
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/Platane/snk/output/github-contribution-grid-snake-dark.svg" alt="Contribution Snake Animation" width="100%" />
-</div>
-
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b0e16,40:1e2b4f,100:2859d6&height=90&section=footer" width="100%" alt="" />
-</div>
