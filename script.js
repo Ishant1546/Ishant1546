@@ -9,11 +9,11 @@ menuButton?.addEventListener("click", () => {
   menuButton.setAttribute("aria-expanded", String(open));
   menuButton.setAttribute(
     "aria-label",
-    open ? "Close navigation" : "Open navigation"
+    open ? "Close navigation" : "Open navigation",
   );
 });
 
-nav?.querySelectorAll("a").forEach(link => {
+nav?.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     nav.classList.remove("open");
     menuButton?.setAttribute("aria-expanded", "false");
@@ -21,7 +21,7 @@ nav?.querySelectorAll("a").forEach(link => {
   });
 });
 
-document.addEventListener("click", event => {
+document.addEventListener("click", (event) => {
   if (
     nav?.classList.contains("open") &&
     !nav.contains(event.target) &&
@@ -38,10 +38,10 @@ document.addEventListener("click", event => {
 const projectLinks = {
   moviehub: "",
   lizardmods: "",
-  "minecraft-discord": ""
+  "minecraft-discord": "",
 };
 
-document.querySelectorAll(".project-title-link").forEach(link => {
+document.querySelectorAll(".project-title-link").forEach((link) => {
   const projectUrl = projectLinks[link.dataset.project]?.trim();
 
   if (projectUrl) {
@@ -54,7 +54,7 @@ document.querySelectorAll(".project-title-link").forEach(link => {
     link.href = "#";
     link.classList.add("is-unavailable");
     link.title = "Project link not configured";
-    link.addEventListener("click", event => {
+    link.addEventListener("click", (event) => {
       event.preventDefault();
     });
   }
@@ -69,7 +69,7 @@ const themeLabel = document.querySelector(".theme-label");
 const themeOrder = ["dark", "light"];
 const themeSymbols = {
   dark: "☾",
-  light: "☼"
+  light: "☼",
 };
 
 let currentTheme = "dark";
@@ -100,7 +100,7 @@ function applyTheme(theme) {
     themeButton.title = `Theme: ${label}`;
     themeButton.setAttribute(
       "aria-label",
-      `Change color theme. Current theme: ${label}`
+      `Change color theme. Current theme: ${label}`,
     );
   }
 
@@ -126,59 +126,79 @@ applyTheme(currentTheme);
 /* SCROLL REVEAL ANIMATION */
 
 const reduceMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
+  "(prefers-reduced-motion: reduce)",
 ).matches;
 
 if (!reduceMotion && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 },
+  );
 
-  document.querySelectorAll(".section, .contact, .intro-main, .intro-aside").forEach(el => {
-    el.classList.add("fade-in");
-    observer.observe(el);
-  });
+  document
+    .querySelectorAll(".section, .contact, .intro-main, .intro-aside")
+    .forEach((el) => {
+      el.classList.add("fade-in");
+      observer.observe(el);
+    });
 } else {
-  document.querySelectorAll(".section, .contact, .intro-main, .intro-aside").forEach(el => {
-    el.classList.add("is-visible");
-  });
+  document
+    .querySelectorAll(".section, .contact, .intro-main, .intro-aside")
+    .forEach((el) => {
+      el.classList.add("is-visible");
+    });
 }
 
 /* SPATIAL 3D TILT + SPECULAR HIGHLIGHT (Desktop pointer only) */
 
-const supportsFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-if (!reduceMotion && supportsFinePointer) {
-  document.querySelectorAll("[data-tilt]").forEach(card => {
-    card.addEventListener("pointermove", event => {
-      const rect = card.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateX = ((y - centerY) / centerY) * -2.2;
-      const rotateY = ((x - centerX) / centerX) * 2.2;
-
-      card.style.setProperty("--mx", `${x}px`);
-      card.style.setProperty("--my", `${y}px`);
-      card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(4px)`;
-    });
-
-    card.addEventListener("pointerleave", () => {
-      card.style.transform = "";
-    });
-  });
-}
+const supportsFinePointer = window.matchMedia(
+  "(hover: hover) and (pointer: fine)",
+).matches;
 
 /* DYNAMIC FOOTER YEAR */
 
 const yearElement = document.getElementById("year");
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
+}
+
+/* TYPING SUBTITLE */
+
+const typedRoleEl = document.getElementById("typed-role");
+const roleLines = [
+  "Builder | Web & Automation Tinkerer",
+  "Exploring TypeScript, Python & Lua",
+  "Turning Ideas into Working Tools",
+];
+
+if (typedRoleEl && !reduceMotion) {
+  let lineIndex = 0;
+  let charIndex = roleLines[0].length;
+  let deleting = false;
+
+  setInterval(() => {
+    const currentLine = roleLines[lineIndex];
+
+    if (!deleting) {
+      charIndex++;
+      typedRoleEl.textContent = currentLine.slice(0, charIndex);
+      if (charIndex === currentLine.length) {
+        deleting = true;
+      }
+    } else {
+      charIndex--;
+      typedRoleEl.textContent = currentLine.slice(0, charIndex);
+      if (charIndex === 0) {
+        deleting = false;
+        lineIndex = (lineIndex + 1) % roleLines.length;
+      }
+    }
+  }, 65);
 }

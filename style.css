@@ -9,8 +9,10 @@
   --surface-strong: rgba(255, 255, 255, 0.78);
   --surface-border: rgba(255, 255, 255, 0.85);
   --hairline: rgba(18, 21, 28, 0.08);
-  --shadow: 0 20px 50px rgba(18, 25, 45, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --shadow-hover: 0 28px 64px rgba(40, 89, 214, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
+  --shadow:
+    0 20px 50px rgba(18, 25, 45, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-hover:
+    0 28px 64px rgba(40, 89, 214, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
   --orb-1: rgba(94, 140, 255, 0.34);
   --orb-2: rgba(120, 224, 210, 0.28);
   --orb-3: rgba(178, 134, 255, 0.24);
@@ -35,8 +37,11 @@ html[data-theme="dark"] {
   --surface-strong: rgba(26, 32, 48, 0.78);
   --surface-border: rgba(255, 255, 255, 0.13);
   --hairline: rgba(255, 255, 255, 0.09);
-  --shadow: 0 24px 60px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --shadow-hover: 0 30px 70px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(125, 162, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --shadow:
+    0 24px 60px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-hover:
+    0 30px 70px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(125, 162, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
   --orb-1: rgba(68, 110, 255, 0.32);
   --orb-2: rgba(38, 198, 180, 0.22);
   --orb-3: rgba(145, 92, 255, 0.22);
@@ -61,7 +66,9 @@ body {
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  transition: background 0.35s ease, color 0.35s ease;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease;
 }
 
 a {
@@ -94,7 +101,11 @@ a {
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(circle at 50% 35%, black 30%, transparent 85%);
-  -webkit-mask-image: radial-gradient(circle at 50% 35%, black 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 35%,
+    black 30%,
+    transparent 85%
+  );
 }
 
 .orb {
@@ -138,8 +149,12 @@ a {
 }
 
 @keyframes drift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(34px, 28px, 0) scale(1.08); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(34px, 28px, 0) scale(1.08);
+  }
 }
 
 /* GLASS PRIMITIVE */
@@ -155,37 +170,12 @@ a {
 .spatial-panel {
   position: relative;
   transform-style: preserve-3d;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.3s ease,
-              border-color 0.3s ease,
-              background 0.3s ease;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
   overflow: hidden;
-}
-
-.spatial-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.16),
-    transparent 60%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-html[data-theme="dark"] .spatial-panel::before {
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(125, 162, 255, 0.15),
-    transparent 60%
-  );
-}
-
-.spatial-panel:hover::before {
-  opacity: 1;
 }
 
 .spatial-panel:hover {
@@ -222,7 +212,9 @@ html[data-theme="dark"] .spatial-panel::before {
   overflow: hidden;
   flex-shrink: 0;
   border: 1px solid var(--surface-border);
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .header-logo img {
@@ -253,7 +245,9 @@ html[data-theme="dark"] .spatial-panel::before {
   font-size: 12px;
   font-weight: 700;
   color: var(--muted);
-  transition: color 0.2s ease, background 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
 }
 
 .nav a:hover {
@@ -279,7 +273,10 @@ html[data-theme="dark"] .spatial-panel::before {
   background: var(--surface-strong);
   color: var(--ink);
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
 }
 
 .github-icon-button {
@@ -418,7 +415,10 @@ html[data-theme="dark"] .github-profile-button img {
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .button:hover {
@@ -499,7 +499,10 @@ html[data-theme="dark"] .button-primary:hover {
   font-weight: 700;
   color: var(--muted);
   background: var(--pill-bg);
-  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
 .social-links a:hover {
@@ -775,7 +778,9 @@ html[data-theme="dark"] .button-primary:hover {
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .github-profile-button:hover {
@@ -827,7 +832,9 @@ html[data-theme="dark"] .button-primary:hover {
   color: var(--bg);
   font-size: 13px;
   font-weight: 700;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
 }
 
 .contact-button:hover {
@@ -895,8 +902,9 @@ html[data-theme="dark"] .contact-button:hover {
 .fade-in {
   opacity: 0;
   transform: translateY(18px) scale(0.985);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .fade-in.is-visible {
@@ -1141,4 +1149,52 @@ html[data-theme="dark"] .contact-button:hover {
     opacity: 1;
     transform: none;
   }
+}
+
+.typing-subtitle {
+  margin: 0 0 18px;
+  font: 500 13.5px/1.6 var(--mono);
+  color: var(--accent);
+  min-height: 22px;
+}
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: blinkCursor 1s steps(2, start) infinite;
+}
+
+@keyframes blinkCursor {
+  50% {
+    opacity: 0;
+  }
+}
+
+.contact-email {
+  font: 500 11px var(--mono);
+  color: var(--muted);
+}
+
+.contact-handles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.contact-handles a {
+  font: 500 11px var(--mono);
+  color: var(--muted);
+  background: var(--pill-bg);
+  border: 1px solid var(--hairline);
+  padding: 6px 11px;
+  border-radius: 999px;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.contact-handles a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
